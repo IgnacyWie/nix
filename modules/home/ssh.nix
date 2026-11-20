@@ -64,6 +64,8 @@ in
       eta = {
         HostName = "192.168.1.112";
         User = "ignacywielogorski";
+        IdentitiesOnly = true;
+        IdentityFile = "~/.ssh/id_eta";
       };
 
       mycard = {
