@@ -328,6 +328,7 @@
             etaHomebrewBrewfile = pkgs.writeText "eta-homebrew-brewfile" etaConfig.homebrew.brewfile;
             etaHomebrewExtraConfig = pkgs.writeText "eta-homebrew-extra-config" etaConfig.homebrew.extraConfig;
             etaHomebrewBrewNames = builtins.map (brew: brew.name) etaConfig.homebrew.brews;
+            etaHomebrewCaskNames = builtins.map (cask: cask.name) etaConfig.homebrew.casks;
             gammaHomebrewExtraConfig = pkgs.writeText "gamma-homebrew-extra-config" gammaConfig.homebrew.extraConfig;
           in
           assert etaConfig.homebrew.enable;
@@ -335,6 +336,7 @@
           assert etaConfig.homebrew.onActivation.upgrade == false;
           assert etaConfig.homebrew.onActivation.cleanup == "none";
           assert builtins.elem "himalaya" etaHomebrewBrewNames;
+          assert builtins.elem "anki" etaHomebrewCaskNames;
           assert etaConfig.personal.omlx.initialModel == "mlx-community/Qwen2.5-1.5B-Instruct-4bit";
           assert etaConfig.environment.variables.OMLX_INITIAL_MODEL == etaConfig.personal.omlx.initialModel;
           pkgs.runCommand "eta-omlx-homebrew-check" { } ''
@@ -1308,6 +1310,7 @@
           assert !(builtins.elem "tmux" homebrewBrewNames);
           assert builtins.elem "goku" homebrewBrewNames;
           assert builtins.elem "libpq" homebrewBrewNames;
+          assert builtins.elem "anki" homebrewCaskNames;
           assert builtins.elem "keka" homebrewCaskNames;
           assert builtins.elem "qutebrowser" homebrewCaskNames;
           assert builtins.elem "tailscale-app" homebrewCaskNames;

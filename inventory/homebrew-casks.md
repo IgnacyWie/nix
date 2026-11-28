@@ -2,9 +2,11 @@
 
 ## Reviewed Baseline
 
-The following GUI applications are installed through nix-darwin Homebrew casks
-for the `gamma` Workstation:
+The following GUI applications are installed through nix-darwin Homebrew casks.
+Unless noted otherwise, an application is installed on the `gamma` workstation:
 
+- `anki`: spaced-repetition flashcard app, installed on both `gamma` and `eta`.
+  Collection data and AnkiWeb account state remain app-owned and outside Nix.
 - `firefox@developer-edition`: secondary development browser. Profiles,
   extensions, sessions, and account state remain outside Nix.
 - `ghostty`: terminal app. Configuration is managed by Home Manager.

@@ -29,6 +29,10 @@
         "himalaya"
       ];
 
+      casks = [
+        "anki"
+      ];
+
       extraConfig = ''
         tap "jundot/omlx", "https://github.com/jundot/omlx", trusted: true
         tap "steipete/tap", "https://github.com/steipete/homebrew-tap", trusted: true

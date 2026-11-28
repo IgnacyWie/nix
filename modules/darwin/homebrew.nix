@@ -34,6 +34,7 @@
     ];
 
     casks = [
+      "anki"
       "wispr-flow"
       "linear" # Task management tool for software development teams. I use it to manage my personal tasks and projects.
       "monitorcontrol" # Tool for controlling external monitor brightness, contrast, and volume. Useful for my 49 Inch LG Ultrawide.
