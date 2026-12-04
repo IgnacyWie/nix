@@ -1,4 +1,5 @@
 {
+  claudePkgs,
   pkgs,
   ...
 }:
@@ -25,7 +26,7 @@
     bun
     bitwarden-cli
     chafa
-    claude-code
+    claudePkgs.claude-code
     codex
     corepack
     coreutils

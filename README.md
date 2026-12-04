@@ -375,6 +375,11 @@ activation, preserving local MCP, plugin, theme, and other Claude-managed
 settings. The managed Claude hooks call `notify` on `Stop`, `PermissionRequest`,
 and selected `Notification` events.
 
+Gamma sources Claude Code from the dedicated `claude-nixpkgs` flake input so
+the fast-moving CLI can be refreshed without upgrading every system package.
+Run `nix flake update claude-nixpkgs`, then `make check`, `make build-gamma`,
+and `make apply-gamma` to update it.
+
 Home Manager installs the current Pi coding agent CLI (`pi-coding-agent` 0.79.9)
 through a shared module imported by both `gamma` and `eta`, so the same `pi`
 executable is available on the workstation and home server.

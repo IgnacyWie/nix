@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    claude-nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     nix-darwin = {
       url = "github:LnL7/nix-darwin/master";
@@ -18,6 +19,7 @@
   outputs =
     {
       nixpkgs,
+      claude-nixpkgs,
       nix-darwin,
       home-manager,
       ...
@@ -26,8 +28,13 @@
       system = "aarch64-darwin";
       nixosSystem = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
+      claudePkgs = import claude-nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
       gammaConfiguration = nix-darwin.lib.darwinSystem {
         inherit system;
+        specialArgs = { inherit claudePkgs; };
 
         modules = [
           ./hosts/darwin/gamma
