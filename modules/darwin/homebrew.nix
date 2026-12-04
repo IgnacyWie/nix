@@ -72,7 +72,7 @@
       brew "homebrew-zathura/zathura/synctex", trusted: true
       brew "homebrew-zathura/zathura/zathura", trusted: true
       brew "homebrew-zathura/zathura/zathura-pdf-poppler", trusted: true
-      brew "koekeishiya/formulae/yabai", trusted: true
+      brew "koekeishiya/formulae/yabai", args: ["HEAD"], trusted: true
       brew "koekeishiya/formulae/skhd", trusted: true
     '';
   };
@@ -80,6 +80,8 @@
   system.activationScripts.postActivation.text = lib.mkAfter ''
     zathura_prefix="/opt/homebrew/opt/zathura"
     zathura_poppler_plugin="/opt/homebrew/opt/zathura-pdf-poppler/libpdf-poppler.dylib"
+    yabai_bin="/opt/homebrew/bin/yabai"
+    yabai_sudoers="/private/etc/sudoers.d/yabai"
 
     if [ -e "$zathura_poppler_plugin" ]; then
       mkdir -p "$zathura_prefix/lib/zathura"
@@ -88,6 +90,20 @@
 
     if [ -x /opt/homebrew/bin/brew ] && /opt/homebrew/bin/brew list --formula libpq >/dev/null 2>&1; then
       /opt/homebrew/bin/brew link --force libpq
+    fi
+
+    if [ -x "$yabai_bin" ]; then
+      yabai_digest="$(/usr/bin/shasum -a 256 "$yabai_bin" | /usr/bin/awk '{ print $1 }')"
+      yabai_sudoers_tmp="$(/usr/bin/mktemp /tmp/yabai-sudoers.XXXXXX)"
+
+      /usr/bin/printf '%s ALL=(root) NOPASSWD: sha256:%s %s --load-sa\n' \
+        "ignacywielogorski" "$yabai_digest" "$yabai_bin" > "$yabai_sudoers_tmp"
+      /usr/sbin/visudo -cf "$yabai_sudoers_tmp"
+      /usr/bin/install -o root -g wheel -m 0440 "$yabai_sudoers_tmp" "$yabai_sudoers"
+      /bin/rm -f "$yabai_sudoers_tmp"
+      if ! /usr/bin/sudo -u ignacywielogorski /usr/bin/sudo -n "$yabai_bin" --load-sa; then
+        /usr/bin/printf '%s\n' 'yabai --load-sa skipped because the running daemon owns the lock; the dock restart signal will retry it.' >&2
+      fi
     fi
   '';
 }

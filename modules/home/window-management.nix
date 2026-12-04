@@ -5,8 +5,18 @@
 }:
 
 let
+  homeDirectory = config.home.homeDirectory;
   karabinerJsonSeed = ../../config/karabiner/karabiner.json;
   karabinerJsonPath = "${config.xdg.configHome}/karabiner/karabiner.json";
+  windowManagerEnvironment = {
+    HOME = homeDirectory;
+    PATH = "/opt/homebrew/bin:/run/current-system/sw/bin:${homeDirectory}/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+    SHELL = "/bin/zsh";
+  };
+  windowManagerKeepAlive = {
+    Crashed = true;
+    SuccessfulExit = false;
+  };
 in
 
 {
@@ -44,6 +54,46 @@ in
     "yabai/yabairc" = {
       executable = true;
       source = ../../config/yabai/yabairc;
+    };
+  };
+
+  launchd.agents = {
+    "com.koekeishiya.skhd" = {
+      enable = true;
+      config = {
+        ProgramArguments = [
+          "/opt/homebrew/bin/skhd"
+          "-c"
+          "${config.xdg.configHome}/skhd/skhdrc"
+        ];
+        EnvironmentVariables = windowManagerEnvironment;
+        KeepAlive = windowManagerKeepAlive;
+        Label = "com.koekeishiya.skhd";
+        Nice = -20;
+        ProcessType = "Interactive";
+        RunAtLoad = true;
+        StandardOutPath = "${homeDirectory}/Library/Logs/skhd-launchd.log";
+        StandardErrorPath = "${homeDirectory}/Library/Logs/skhd-launchd.log";
+      };
+    };
+
+    "com.asmvik.yabai" = {
+      enable = true;
+      config = {
+        ProgramArguments = [
+          "/opt/homebrew/bin/yabai"
+          "-c"
+          "${config.xdg.configHome}/yabai/yabairc"
+        ];
+        EnvironmentVariables = windowManagerEnvironment;
+        KeepAlive = windowManagerKeepAlive;
+        Label = "com.asmvik.yabai";
+        Nice = -20;
+        ProcessType = "Interactive";
+        RunAtLoad = true;
+        StandardOutPath = "${homeDirectory}/Library/Logs/yabai-launchd.log";
+        StandardErrorPath = "${homeDirectory}/Library/Logs/yabai-launchd.log";
+      };
     };
   };
 }
